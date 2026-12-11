@@ -26,6 +26,7 @@ class GestorOrdenamientoTransaccional {
             i--;
         }
     }
+
 /**
  * Estrategia A: Backtracking/Undo por lote en O(m) sin re-ordenamiento global.
  */
@@ -38,7 +39,7 @@ class GestorOrdenamientoTransaccional {
         }
         return operacionesRevertidas;
     }
-    
+
     /**
      * Estrategia B: Re-procesamiento completo mediante ordenamiento O(N log N).
      */
