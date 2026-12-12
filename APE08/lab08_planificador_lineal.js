@@ -1,0 +1,43 @@
+// APE 08 - Tarea 1: planificador ingenuo que busca el minimo recorriendo todo el arreglo.
+const { performance } = require('perf_hooks');
+
+// Cada tarea declara su consumo energetico estimado en vatios-hora (Wh).
+function generarTareas(cantidad) {
+    const tareas = [];
+    for (let i = 0; i < cantidad; i++) {
+        tareas.push({
+            id: `T-${i}`,
+            proceso: 'lote_de_computo',
+            consumoWh: Math.round(Math.random() * 10000) / 100
+        });
+    }
+    return tareas;
+}
+
+// Recorre TODO el arreglo para hallar el minimo. O(n)
+function extraerMenorConsumoLineal(tareas) {
+    let indiceMin = 0;
+    for (let i = 1; i < tareas.length; i++) {
+        if (tareas[i].consumoWh < tareas[indiceMin].consumoWh) {
+            indiceMin = i;
+        }
+    }
+    return tareas.splice(indiceMin, 1)[0]; // splice desplaza los elementos siguientes: O(n)
+}
+
+module.exports = { generarTareas, extraerMenorConsumoLineal };
+
+if (require.main === module) {
+    const tareas = generarTareas(20000);
+    let comparaciones = 0;
+    const inicio = performance.now();
+
+    while (tareas.length > 0) {
+        comparaciones += tareas.length;
+        extraerMenorConsumoLineal(tareas);
+    }
+
+    const fin = performance.now();
+    console.log(`[Lineal] Despacho completo en ${(fin - inicio).toFixed(2)} ms`);
+    console.log(`[Lineal] Comparaciones acumuladas: ${comparaciones}`);
+}
